@@ -1,0 +1,83 @@
+
+<h2>Customer Management</h2>
+
+<button type="button" (click)="openAdd()">Add Customer</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>Customer ID</th>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (customer of customers; track customer.customerId; let i = $index) {
+      <tr>
+        <td>{{ customer.customerId }}</td>
+        <td>{{ customer.firstName }}</td>
+        <td>{{ customer.lastName }}</td>
+        <td>{{ customer.email }}</td>
+        <td>{{ customer.phone }}</td>
+        <td>
+          <button type="button" (click)="openEdit(customer)">Edit</button>
+          <button type="button" (click)="deleteCustomer(i)">Delete</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+@if (showForm) {
+  <div class="modal">
+    <div class="modal-content">
+      <h3>{{ isEditing ? 'Edit Customer' : 'Add Customer' }}</h3>
+
+      <form (ngSubmit)="saveCustomer()">
+        <label>Customer ID</label>
+        <input
+          name="customerId"
+          [(ngModel)]="formCustomer.customerId"
+          [readonly]="isEditing"
+          required
+        />
+
+        <label>First Name</label>
+        <input
+          name="firstName"
+          [(ngModel)]="formCustomer.firstName"
+          required
+        />
+
+        <label>Last Name</label>
+        <input
+          name="lastName"
+          [(ngModel)]="formCustomer.lastName"
+          required
+        />
+
+        <label>Email</label>
+        <input
+          name="email"
+          type="email"
+          [(ngModel)]="formCustomer.email"
+          required
+        />
+
+        <label>Phone</label>
+        <input
+          name="phone"
+          [(ngModel)]="formCustomer.phone"
+          required
+        />
+
+        <button type="submit">Save</button>
+        <button type="button" (click)="closeForm()">Cancel</button>
+      </form>
+    </div>
+  </div>
+}

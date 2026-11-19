@@ -6,6 +6,7 @@ import { P1Console } from './p1-console/p1-console';
 import { P2Cards } from './p2-cards/p2-cards';
 import { P3Form } from './p3-form/p3-form';
 import { P4Delete } from './p4-delete/p4-delete';
+import { P6Crud } from './p6-crud/p6-crud';
 import { ShoppingCart } from './shopping-cart/shopping-cart';
 import { EditCustomer } from './edit-customer/edit-customer';
 
@@ -25,6 +26,7 @@ import { OfficeService } from './services/office';
     P2Cards,
     P3Form,
     P4Delete,
+    P6Crud,
     ShoppingCart,
     EditCustomer,
     RouterOutlet,
@@ -44,3 +46,4 @@ export class App {
   offices: Office[] = this.officeService.getOffices();
 
 }
+
