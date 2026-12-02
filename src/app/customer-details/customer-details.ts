@@ -3,6 +3,7 @@ import { Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CustomerService } from '../services/customer';
 import { Customer } from '../models/customer';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-customer-details',
@@ -18,12 +19,15 @@ export class CustomerDetails {
 
   customer: Customer | undefined;
 
-  ngOnInit(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+  constructor() {
+    this.route.paramMap
+      .pipe(takeUntilDestroyed())
+      .subscribe(params => {
+        const id = params.get('id');
 
-    this.customer = this.customerService
-      .getCustomers()
-      .find(customer => customer.customerId === id);
+        this.customer = this.customerService
+          .getCustomers()
+          .find(customer => customer.customerId === id);
+      });
   }
 }
-
