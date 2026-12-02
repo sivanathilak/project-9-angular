@@ -1,5 +1,5 @@
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CustomerService } from '../services/customer';
 import { Customer } from '../models/customer';
@@ -17,7 +17,7 @@ export class CustomerDetails {
   private route = inject(ActivatedRoute);
   private customerService = inject(CustomerService);
 
-  customer: Customer | undefined;
+  customer = signal<Customer | undefined>(undefined);
 
   constructor() {
     this.route.paramMap
@@ -25,9 +25,11 @@ export class CustomerDetails {
       .subscribe(params => {
         const id = params.get('id');
 
-        this.customer = this.customerService
-          .getCustomers()
-          .find(customer => customer.customerId === id);
+        this.customer.set(
+          this.customerService
+            .getCustomers()
+            .find(customer => customer.customerId === id)
+        );
       });
   }
 }
